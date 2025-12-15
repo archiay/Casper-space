@@ -1,0 +1,17 @@
+{
+  "name": "casper-space",
+  "version": "0.1.0",
+  "description": "Casper's space (Electron diary prototype)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "archiay",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^26.0.0"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0"
+  }
+}

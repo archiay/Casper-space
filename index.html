@@ -1,0 +1,179 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Casper's space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Comfortaa:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fredoka:wght@300;400;500;600;700&family=Manrope:wght@200;300;400;500;600;700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300;400;500;600;700&family=Rubik:ital,wght@0,300..900;1,300..900&family=Varela+Round&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="topbar">
+        <div class="left">
+          <div class="title-box">Casper's space</div>
+        </div>
+        <div class="right">
+          <button class="icon-pill" id="btn-calendar" title="Open calendar">
+            📅
+            <input id="date-input" type="date" />
+          </button>
+          <button class="icon-pill" id="btn-trash" title="Delete current page">🗑️</button>
+          <button class="top-pill" id="btn-collection" title="Your collection">
+            <img src="./assets/stickers/sticker4.png" alt="Your collection">
+            <span>Your collection</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="main">
+        <div id="left-toolbar">
+          <div class="tool" id="tool-stickers" title="Stickers">
+            <img src="./assets/stickers/sticker-icon.png" alt="Stickers">
+            <span class="tool-label">Stickers</span>
+          </div>
+          <div class="tool" id="tool-upload" title="Upload Image">
+            <img src="./assets/stickers/upload-icon.png" alt="Upload">
+            <span class="tool-label">Upload</span>
+          </div>
+          <div class="tool" id="tool-style" title="Themes & Fonts">
+            <img src="./assets/stickers/theme-changer.png" alt="Theme">
+            <span class="tool-label">Style</span>
+          </div>
+          <div class="tool" id="tool-folders" title="Folders">
+            <img src="./assets/stickers/iconlast.png" alt="Folders">
+            <span class="tool-label">Folders</span>
+          </div>
+        </div>
+
+        <div id="center-area">
+          <div class="page-frame">
+            <div class="window-chrome">
+              <div class="window-header">
+                <div id="keep-me" class="keep-pill">Keep me</div>
+                
+                <select id="category-select" class="mood-dropdown">
+                  <option value="uncategorized">Select Mood...</option>
+                  <option value="core-memories">🌟 Core Memory</option>
+                  <option value="lazy-days">☁️ Lazy Day</option>
+                  <option value="gloomy-ones">🌧️ Gloomy One</option>
+                  <option value="infuriating-days">😤 Infuriating Day</option>
+                </select>
+
+              </div>
+              <div class="window-body">
+                <div id="canvas" contenteditable="true" spellcheck="false" placeholder="Write here..."></div>
+              </div>
+            </div>
+
+            <div class="page-side">
+              <div id="drafts-title">Recent drafts</div>
+              <div id="drafts-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sticker-tray" class="overlay hidden">
+        <div class="tray-header">
+          <span>Stickers</span>
+          <button id="close-sticker-tray">✖</button>
+        </div>
+        <div id="stickers" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+          <div class="sticker-item"><img src="./assets/stickers/sticker0.png"></div>
+          <div class="sticker-item"><img src="./assets/stickers/sticker1.png"></div>
+          <div class="sticker-item"><img src="./assets/stickers/sticker2.png"></div>
+          <div class="sticker-item"><img src="./assets/stickers/sticker3.png"></div>
+          <div class="sticker-item"><img src="./assets/stickers/sticker4.png"></div>
+          <div class="sticker-item"><img src="./assets/stickers/sticker5.png"></div>
+          <div class="sticker-item"><img src="./assets/stickers/sticker6.png"></div>
+        </div>
+      </div>
+
+      <div id="style-panel" class="overlay hidden" style="width: 300px;">
+        <div class="tray-header">
+          <span>Style Studio</span>
+          <button id="close-style-panel">✖</button>
+        </div>
+        
+        <div class="panel-section-title">Color Themes</div>
+        <div class="theme-section">
+          <div class="theme-grid">
+            <button class="theme-btn" data-theme="theme-default-blue">Blue</button>
+            <button class="theme-btn" data-theme="theme-periwinkle-soft">Periwinkle</button>
+            <button class="theme-btn" data-theme="theme-deep-blue-night">Night</button>
+            <button class="theme-btn" data-theme="theme-plum-muted">Plum</button>
+            <button class="theme-btn" data-theme="theme-rose-ink">Rose</button>
+            <button class="theme-btn" data-theme="theme-black-gray">Charcoal</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="panel-section-title">Typography</div>
+        <div class="font-controls">
+          <select id="font-family-select" class="font-dropdown">
+            <option value="'Nunito', sans-serif">Nunito (Default)</option>
+            <option value="'Quicksand', sans-serif">Quicksand</option>
+            <option value="'Manrope', sans-serif">Manrope</option>
+            <option value="'DM Sans', sans-serif">DM Sans</option>
+            <option value="'Rubik', sans-serif">Rubik</option>
+            <option value="'Varela Round', sans-serif">Varela Round</option>
+            <option value="'Comfortaa', cursive">Comfortaa</option>
+            <option value="'Baloo 2', cursive">Baloo 2</option>
+            <option value="'Fredoka', sans-serif">Fredoka</option>
+          </select>
+
+          <div class="format-toolbar">
+            <button id="fmt-bold" class="fmt-btn" title="Bold"><b>B</b></button>
+            <button id="fmt-italic" class="fmt-btn" title="Italic"><i>I</i></button>
+            <button id="fmt-underline" class="fmt-btn" title="Underline"><u>U</u></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="folders-panel" class="overlay hidden" style="width: 320px;">
+        <div class="tray-header">
+          <span>Your Folders</span>
+          <button id="close-folders-panel">✖</button>
+        </div>
+        <div class="folder-grid">
+          <div class="folder-card" data-cat="core-memories">
+            <div class="folder-icon">🌟</div>
+            <span>Core Memories</span>
+          </div>
+          <div class="folder-card" data-cat="lazy-days">
+            <div class="folder-icon">☁️</div>
+            <span>Lazy Days</span>
+          </div>
+          <div class="folder-card" data-cat="gloomy-ones">
+            <div class="folder-icon">🌧️</div>
+            <span>Gloomy Ones</span>
+          </div>
+          <div class="folder-card" data-cat="infuriating-days">
+            <div class="folder-icon">😤</div>
+            <span>Infuriating Days</span>
+          </div>
+        </div> 
+        <div id="folder-contents-list" class="folder-list hidden">
+          <div class="back-btn">⬅ Back</div>
+          <div class="list-items"></div>
+        </div>
+      </div>
+
+      <div id="collection-overlay" class="fullscreen-overlay hidden">
+        <div class="collection-header">
+          <h1>Your Collection</h1>
+          <button id="close-collection" class="exit-btn">Exit View</button>
+        </div>
+        <div id="collection-grid" class="collection-grid"></div>
+      </div>
+
+      <input id="file-input" type="file" accept="image/*" style="display:none" />
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
