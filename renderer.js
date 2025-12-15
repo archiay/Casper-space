@@ -34,12 +34,10 @@ function applyTheme(themeName) {
 function setupUI() {
   const dateInput = document.getElementById('date-input');
   const calendarBtn = document.getElementById('btn-calendar');
-
-  // UPDATED: Force calendar to open on simple click
   if (calendarBtn && dateInput) {
     calendarBtn.addEventListener('click', () => {
       try {
-        dateInput.showPicker(); // This forces the native calendar to open
+        dateInput.showPicker();
       } catch (e) {
         console.log('Browser does not support showPicker, falling back to focus');
         dateInput.focus();
@@ -487,7 +485,6 @@ function placeSticker(data) {
     function onMouseMove(event) { moveAt(event.pageX, event.pageY); }
     document.addEventListener('mousemove', onMouseMove);
     
-    // Safety: Remove listeners if mouse leaves window or button is released
     function onMouseUp() {
       document.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseup', onMouseUp);
